@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual envs
+venv/
+.env/
+
+# OS / tools
+.DS_Store
+.idea/
+.vscode/
+
+# Docker / K8s build artifacts (אם יהיו)
+*.log

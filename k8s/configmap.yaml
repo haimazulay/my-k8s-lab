@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: my-k8s-lab-config
+  namespace: my-k8s-lab
+data:
+  APP_MESSAGE: "Hello from ConfigMap in my-k8s-lab"
+  APP_ENV: "kubernetes"

@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-k8s-lab-deployment
+  namespace: my-k8s-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-k8s-lab
+  template:
+    metadata:
+      labels:
+        app: my-k8s-lab
+    spec:
+      containers:
+        - name: my-k8s-lab
+          image: my-k8s-lab
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: APP_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: my-k8s-lab-config
+                  key: APP_MESSAGE
+            - name: APP_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: my-k8s-lab-config
+                  key: APP_ENV
+            - name: API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: my-k8s-lab-secret
+                  key: API_TOKEN

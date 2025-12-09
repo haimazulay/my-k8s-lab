@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-k8s-lab-service
+  namespace: my-k8s-lab
+spec:
+  selector:
+    app: my-k8s-lab
+  ports:
+    - port: 5000        # פורט פנימי בסרביס
+      targetPort: 5000  # הפורט בתוך הקונטיינר
+  type: ClusterIP
