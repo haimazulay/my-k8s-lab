@@ -13,3 +13,6 @@ venv/
 
 # Docker / K8s build artifacts (אם יהיו)
 *.log
+
+# Real secrets are created with kubectl, never committed
+k8s/secret.yaml

@@ -9,7 +9,7 @@ def home():
         "app": "my-k8s-lab",
         "message": os.getenv("APP_MESSAGE", "default message"),
         "env": os.getenv("APP_ENV", "local"),
-        "api_token": os.getenv("API_TOKEN", "no-token")
+        "api_token_configured": bool(os.getenv("API_TOKEN"))
     })
 
 @app.get("/healthz")
